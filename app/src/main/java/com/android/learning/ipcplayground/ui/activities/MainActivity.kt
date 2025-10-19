@@ -26,16 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.android.learning.ipcplayground.services.EchoService
-import com.android.learning.ipcplayground.ui.screens.Screens
 import com.android.learning.ipcplayground.ui.theme.IpcplaygroundTheme
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalContext
-import com.android.learning.ipcplayground.ui.screens.BindScreen
-import com.android.learning.ipcplayground.ui.screens.ForegroundScreen
-import com.android.learning.ipcplayground.ui.screens.MainScreen
-import com.android.learning.ipcplayground.ui.screens.MessengerScreen
 
 
 class MainActivity : ComponentActivity() {
@@ -65,22 +56,6 @@ class MainActivity : ComponentActivity() {
 fun App(
     modifier: Modifier = Modifier,
 ) {
-    var screen: Screens by remember { mutableStateOf(Screens.MAIN) }
-
-    when (screen) {
-        Screens.MAIN -> MainScreen("Hey Android", modifier = modifier, goToBind = {screen = Screens.BIND},goToForeground = {screen = Screens.FOREGROUND },
-            goToMessenger = {screen = Screens.MESSENGER})
-        Screens.BIND -> BindScreen()
-        Screens.FOREGROUND -> ForegroundScreen()
-        Screens.MESSENGER -> MessengerScreen()
-    }
-    val context = LocalContext.current
-    val intent = Intent(context, EchoService::class.java)
-    context.startService(intent)
-    context.stopService(intent)
-    BackHandler() {
-         screen = Screens.MAIN
-    }
 
 }
 

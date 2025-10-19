@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <application
         android:allowBackup="true"
@@ -24,19 +21,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <service android:name=".services.EchoService"
-            />
-        <service android:name=".services.BindEchoService"/>
-        <service android:name=".services.ForegroundService"
-            android:foregroundServiceType="dataSync"
-            />
-        <service android:name=".services.MessengerService"
-            android:exported="true"
-            android:permission="com.android.learning.ipcplayground.MY_BIND_PERMISSION"
-
-            />
     </application>
-    <permission android:name="com.android.learning.ipcplayground.MY_BIND_PERMISSION"
-        android:protectionLevel="normal"/>
+
 
 </manifest>
