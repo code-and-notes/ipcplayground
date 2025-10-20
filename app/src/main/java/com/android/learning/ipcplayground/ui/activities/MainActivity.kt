@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
 import com.android.learning.ipcplayground.ui.ScreenState
+import com.android.learning.ipcplayground.ui.screens.BindServiceScreen
 import com.android.learning.ipcplayground.ui.screens.HomeScreen
 import com.android.learning.ipcplayground.ui.screens.NormalServiceScreen
 import com.android.learning.ipcplayground.ui.theme.IpcplaygroundTheme
@@ -68,7 +69,9 @@ fun App(
         is ScreenState.Home -> {
             HomeScreen(modifier,mainViewModel)
         }
-        is ScreenState.Bind -> {}
+        is ScreenState.Bind -> {
+            BindServiceScreen(modifier,backClick)
+        }
         is ScreenState.Normal -> {
             NormalServiceScreen(modifier,backClick)
         }

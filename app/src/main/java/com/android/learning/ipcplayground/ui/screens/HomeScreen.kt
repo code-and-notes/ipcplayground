@@ -28,5 +28,11 @@ fun HomeScreen(
         }) {
             Text("Go to Normal Service Screen")
         }
+
+        Button(onClick = {
+            mainViewModel.screenState.value = ScreenState.Bind
+        }) {
+            Text("Go to Bind Service Screen")
+        }
     }
 }

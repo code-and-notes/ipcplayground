@@ -23,7 +23,7 @@ import com.android.learning.ipcplayground.utilites.NormalServiceEnum
 @Composable
 fun NormalServiceScreen(
     modifier: Modifier = Modifier,
-    backClick :()-> Unit
+    backClick: () -> Unit
 ) {
     val context = LocalContext.current
     var intent: Intent? = null
