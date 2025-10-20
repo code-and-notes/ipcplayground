@@ -1,6 +1,6 @@
 package com.android.learning.ipcplayground.utilites
 
-enum class ForegroundServiceEnum(displayName:String) {
+enum class ForegroundServiceEnum(val value:String) {
 
     TAG("Foreground Service"),
     KEY1("key1"),

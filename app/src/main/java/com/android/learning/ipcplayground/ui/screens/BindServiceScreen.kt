@@ -74,7 +74,7 @@ fun BindServiceScreen(
 
         Button(onClick = {
             intent = Intent(context, BindService::class.java)
-            intent?.putExtra(BindServiceEnum.KEY1.name, BindServiceEnum.VALUE1.name)
+            intent?.putExtra(BindServiceEnum.KEY1.value, BindServiceEnum.VALUE1.value)
             context.bindService(intent!!, connection, Context.BIND_AUTO_CREATE)
 
         }) {
@@ -90,7 +90,7 @@ fun BindServiceScreen(
         Button(onClick = {
             try {
                 intent = Intent("com.android.learning.ipcplayground.BINDSERVICE_ACTION")
-                intent.putExtra(BindServiceEnum.KEY1.name, BindServiceEnum.VALUE1.name)
+                intent.putExtra(BindServiceEnum.KEY1.value, BindServiceEnum.VALUE1.value)
                 context.bindService(intent, connection, Context.BIND_AUTO_CREATE)
             } catch (e: Exception) {
                 AlertDialog.Builder(context)

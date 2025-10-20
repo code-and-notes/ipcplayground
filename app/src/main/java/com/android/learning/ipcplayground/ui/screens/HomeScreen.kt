@@ -39,5 +39,10 @@ fun HomeScreen(
         }) {
             Text("Go to Foreground Service Screen")
         }
+        Button(onClick = {
+            mainViewModel.screenState.value = ScreenState.Messenger
+        }) {
+            Text("Go to Messenger Service Screen")
+        }
     }
 }

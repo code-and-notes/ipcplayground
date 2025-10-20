@@ -58,7 +58,7 @@ fun ForegroundServiceScreen(
 
         Button(onClick = {
             intent = Intent(context, ForegroundService::class.java)
-            intent?.putExtra(ForegroundServiceEnum.KEY1.name, ForegroundServiceEnum.VALUE1.name)
+            intent?.putExtra(ForegroundServiceEnum.KEY1.value, ForegroundServiceEnum.VALUE1.value)
             context.startForegroundService(intent)
 
         }) {
@@ -68,7 +68,7 @@ fun ForegroundServiceScreen(
         Button(onClick = {
             try {
                 intent = Intent("com.android.learning.ipcplayground.FOREGROUND_ACTION")
-                intent.putExtra(ForegroundServiceEnum.KEY1.name, ForegroundServiceEnum.VALUE1.name)
+                intent.putExtra(ForegroundServiceEnum.KEY1.value, ForegroundServiceEnum.VALUE1.value)
                 context.startForegroundService(intent)
             } catch (e: Exception) {
                 AlertDialog.Builder(context)

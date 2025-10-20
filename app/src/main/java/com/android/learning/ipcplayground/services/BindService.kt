@@ -10,7 +10,7 @@ import com.android.learning.ipcplayground.utilites.BindServiceEnum
 
 class BindService: Service() {
 
-    private val tag = BindServiceEnum.TAG.name
+    private val tag = BindServiceEnum.TAG.value
 
     private val iBinder : IBinder = LocalBinder()
 
@@ -21,9 +21,9 @@ class BindService: Service() {
 
     override fun onBind(p0: Intent?): IBinder? {
         Log.w(tag,"OnBind Called")
-        val data = p0?.extras?.getString(BindServiceEnum.KEY1.name)
+        val data = p0?.extras?.getString(BindServiceEnum.KEY1.value)
         Log.w(tag,"Data received is $data")
-        Log.w(tag,"Data is validated : ${data == BindServiceEnum.VALUE1.name}")
+        Log.w(tag,"Data is validated : ${data == BindServiceEnum.VALUE1.value}")
         return iBinder
     }
 

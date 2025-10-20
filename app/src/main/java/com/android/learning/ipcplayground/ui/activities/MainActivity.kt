@@ -28,6 +28,7 @@ import com.android.learning.ipcplayground.ui.ScreenState
 import com.android.learning.ipcplayground.ui.screens.BindServiceScreen
 import com.android.learning.ipcplayground.ui.screens.ForegroundServiceScreen
 import com.android.learning.ipcplayground.ui.screens.HomeScreen
+import com.android.learning.ipcplayground.ui.screens.MessengerServiceScreen
 import com.android.learning.ipcplayground.ui.screens.NormalServiceScreen
 import com.android.learning.ipcplayground.ui.theme.IpcplaygroundTheme
 import com.android.learning.ipcplayground.ui.viewmodels.MainViewModel
@@ -77,7 +78,9 @@ fun App(
         is ScreenState.Normal -> {
             NormalServiceScreen(modifier,backClick)
         }
-        is ScreenState.Messenger -> {}
+        is ScreenState.Messenger -> {
+            MessengerServiceScreen(modifier,backClick)
+        }
         is ScreenState.Foreground -> {
             ForegroundServiceScreen(modifier,backClick)
         }

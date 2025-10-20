@@ -49,6 +49,15 @@
                 <action android:name="com.android.learning.ipcplayground.FOREGROUND_ACTION"/>
             </intent-filter>
         </service>
+        <service
+            android:name=".services.MessengerService"
+            android:exported="false"
+            android:process=":messenger"
+            >
+            <intent-filter>
+                <action android:name="com.android.learning.ipcplayground.MESSENGER_ACTION"/>
+            </intent-filter>
+        </service>
     </application>
 
 

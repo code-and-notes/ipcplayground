@@ -38,7 +38,7 @@ fun NormalServiceScreen(
 
         Button(onClick = {
             intent = Intent(context, NormalService::class.java)
-            intent?.putExtra(NormalServiceEnum.KEY1.name, NormalServiceEnum.VALUE1.name)
+            intent?.putExtra(NormalServiceEnum.KEY1.value, NormalServiceEnum.VALUE1.value)
             context.startService(intent)
 
         }) {
@@ -47,7 +47,7 @@ fun NormalServiceScreen(
         Button(onClick = {
             try {
                 intent = Intent("com.android.learning.ipcplayground.NORMALSERVICE_ATION")
-                intent.putExtra(NormalServiceEnum.KEY1.name, NormalServiceEnum.VALUE1.name)
+                intent.putExtra(NormalServiceEnum.KEY1.value, NormalServiceEnum.VALUE1.value)
                 context.startService(intent)
             } catch (e: Exception) {
                 AlertDialog.Builder(context)

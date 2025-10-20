@@ -16,7 +16,7 @@ import com.android.learning.ipcplayground.utilites.ForegroundServiceEnum
 @RequiresApi(Build.VERSION_CODES.O)
 class ForegroundService: Service() {
 
-    private val tag = ForegroundServiceEnum.TAG.name
+    private val tag = ForegroundServiceEnum.TAG.value
 
     lateinit var channel: NotificationChannel
 
@@ -29,8 +29,8 @@ class ForegroundService: Service() {
         Log.w(tag,"onCreate called ")
         val service: NotificationManager = getSystemService(NotificationManager::class.java)
         channel = NotificationChannel(
-            ForegroundServiceEnum.CHANNEL_ID.name,
-            ForegroundServiceEnum.CHANNEL_NAME.name,
+            ForegroundServiceEnum.CHANNEL_ID.value,
+            ForegroundServiceEnum.CHANNEL_NAME.value,
             NotificationManager.IMPORTANCE_LOW
         )
         service.createNotificationChannel(channel)
@@ -38,15 +38,15 @@ class ForegroundService: Service() {
     }
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Log.w(tag,"onStartCommand called")
-        val data = intent?.extras?.getString(ForegroundServiceEnum.KEY1.name)
+        val data = intent?.extras?.getString(ForegroundServiceEnum.KEY1.value)
         Log.w(tag,"This is data $data")
-        Log.w(tag,"Data is valid? : ${data == ForegroundServiceEnum.VALUE1.name}")
+        Log.w(tag,"Data is valid? : ${data == ForegroundServiceEnum.VALUE1.value}")
         val notification = NotificationCompat.Builder(
             this,
-            ForegroundServiceEnum.CHANNEL_ID.name
+            ForegroundServiceEnum.CHANNEL_ID.value
         )
-            .setContentTitle(ForegroundServiceEnum.CHANNEL_NAME.name)
-            .setContentText(ForegroundServiceEnum.MESSAGE.name)
+            .setContentTitle(ForegroundServiceEnum.CHANNEL_NAME.value)
+            .setContentText(ForegroundServiceEnum.MESSAGE.value)
             .setSmallIcon(android.R.drawable.star_on)
             .build()
         startForeground(100,notification)
