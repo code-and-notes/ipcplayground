@@ -1,6 +1,6 @@
 package com.android.learning.ipcplayground.utilites
 
-enum class BindServiceEnum(value:String) {
+enum class BindServiceEnum(displayName:String) {
 
     TAG("Bind Service"),
     KEY1("key1"),

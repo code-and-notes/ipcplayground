@@ -23,8 +23,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.unit.dp
+import com.android.learning.ipcplayground.services.ForegroundService
 import com.android.learning.ipcplayground.ui.ScreenState
 import com.android.learning.ipcplayground.ui.screens.BindServiceScreen
+import com.android.learning.ipcplayground.ui.screens.ForegroundServiceScreen
 import com.android.learning.ipcplayground.ui.screens.HomeScreen
 import com.android.learning.ipcplayground.ui.screens.NormalServiceScreen
 import com.android.learning.ipcplayground.ui.theme.IpcplaygroundTheme
@@ -76,7 +78,9 @@ fun App(
             NormalServiceScreen(modifier,backClick)
         }
         is ScreenState.Messenger -> {}
-        is ScreenState.Foreground -> {}
+        is ScreenState.Foreground -> {
+            ForegroundServiceScreen(modifier,backClick)
+        }
     }
 
 }
